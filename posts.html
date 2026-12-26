@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>פוסטים לדוגמה לפייסבוק | B-cars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121417;--gold:#e63946;--bg:#f1f0ed;--mut:#666b74;--line:#e6e3de}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,Arial,sans-serif;background:var(--bg);color:#1b1d21;line-height:1.55}
+header{background:var(--ink);color:#fff;padding:26px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.7rem;font-weight:900}
+header h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:560px;color:#cfd1d5}
+header a{display:inline-block;margin-top:14px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:10px}
+main{max-width:520px;margin:0 auto;padding:22px 14px 50px}
+.day{font-weight:700;color:var(--mut);margin:22px 4px 8px;font-size:.92rem}
+.post{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(18,20,23,.07)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.top b{display:block;line-height:1.2}
+.top small{color:var(--mut)}
+.txt{padding:0 14px 12px;white-space:pre-line}
+.post img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e4e1dc}
+.acts{display:flex;justify-content:space-around;padding:10px;border-top:1px solid var(--line);color:var(--mut);font-weight:500;font-size:.92rem}
+footer{text-align:center;color:var(--mut);font-size:.88rem;padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header>
+ <h1>שבוע של פוסטים <span>לדוגמה</span></h1>
+ <p>כך ייראה עמוד הפייסבוק של B-cars: פוסט כל יום, עם רכב אמיתי מהמגרש.</p>
+ <a href="/">← לאתר</a>
+</header>
+<main id="feed"></main>
+<footer>הפוסטים הם דוגמה בלבד ולא פורסמו. המחירים והפרטים לפי המודעות ביד2.</footer>
+<script>
+const IMG='https://img.yad2.co.il/Pic/';
+const POSTS=[
+{id:"p1",day:"יום ראשון",img:"202607/13/1_3/o/y2_1pa_010069_20260713210046",alt:"פולקסווגן טיגואן 2019 שחורה",
+ txt:`🚙 פולקסווגן טיגואן 2019
+
+יד שנייה · 135,000 ק״מ · אוטומטי
+ג'יפון מרווח ונוח, עם טסט עד 10/2027.
+
+💰 75,000 ₪ · אפשרות החלפה ומימון
+📍 ביאליק 6, ראשון לציון
+📞 055-4539789`},
+{id:"p2",day:"יום שני",img:"202608/12/1_8/o/y2_1pa_010422_20260812131327",alt:"סוזוקי S-Cross היברידי 2023 לבן",
+ txt:`היברידי, 2023, יד ראשונה ✅
+
+סוזוקי S-Cross היברידי – חסכוני בדלק, נוח ומרווח.
+144,000 ק״מ · אוטומטי
+
+💰 73,500 ₪
+רוצים לדעת כמה יוצא בחודש? שלחו הודעה 👇
+📞 055-4539789`},
+{id:"p3",day:"יום שלישי",img:"202512/02/1_8/o/y2_1pa_010006_20251202093032",alt:"מיצובישי אטראז' 2016 אפור",
+ txt:`רכב אוטומטי ב-15,000 ₪? יש 👀
+
+מיצובישי אטראז' 2016, אוטומטי.
+רכב אמין וחסכוני – מתאים לנהג צעיר או כרכב שני.
+
+מי שמגיע ראשון – לוקח.
+📍 ביאליק 6, ראשון לציון
+📞 055-4539789`},
+{id:"p4",day:"יום רביעי",img:"202612/24/1_8/o/y2_1pa_010667_20261224172711",alt:"מרצדס C300 קופה AMG 2023 שחורה",
+ txt:`⭐ חדש במלאי: מרצדס C300 AMG קופה 2023
+
+30,000 ק״מ בלבד · 258 כ״ס · שחורה
+רכב במצב תצוגה.
+
+💰 235,000 ₪ · אפשרות החלפה ומימון
+בואו לראות מקרוב 👇
+📞 055-4539789`},
+{id:"p5",day:"יום חמישי",img:"202610/29/1_3/o/y2_1pa_010582_20261029081735",alt:"שברולט טראוורס 2018 שחורה",
+ txt:`משפחה גדולה? 7 מקומות 👨‍👩‍👧‍👦
+
+שברולט טראוורס 2018, 4X4
+יד ראשונה פרטית · 310 כ״ס · אוטומטי
+
+💰 74,500 ₪
+יש לכם רכב ישן? מחליפים אצלנו.
+📍 ביאליק 6, ראשון לציון · 📞 055-4539789`}
+];
+document.getElementById('feed').innerHTML=POSTS.map(p=>`<div class="day">${p.day}</div><article class="post" id="${p.id}"><div class="top"><div class="av">B</div><div><b>B-cars</b><small>${p.day} · 🌐</small></div></div><div class="txt"></div><img loading="lazy" src="${IMG+p.img}.jpeg" alt="${p.alt}"><div class="acts"><span>👍 לייק</span><span>💬 תגובה</span><span>↗ שיתוף</span></div></article>`).join('');
+POSTS.forEach(p=>document.querySelector('#'+p.id+' .txt').textContent=p.txt);
+</script>
+</body>
+</html>
